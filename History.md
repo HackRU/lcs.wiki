@@ -1,5 +1,4 @@
 # The History of LCS
-:q
 
 In which we pay our respect to our ancestors.
 
@@ -18,23 +17,27 @@ mark on HackRU until this repository.
 HackRU was first run as an eventbrite.
 The source code for the static site is [on GitHub](https://github.com/sameenjalal/HackRU).
 
-## 2012 Code Samples
-
-I could not find the main site, but under the HackRU organization,
-this very one, there were [some skeletons for coding and
-a schedule.](https://github.com/HackRU/2012)
-
-## Eventbrite until Fall 2013
-
 The above repo was forked and updated until 2013.
 [For some reason, it's under USACS.](https://github.com/usacs/HackRU)
 
 At this point, there was also a resume drop in php.
 
+The fall 2013 site [relocated yet again](https://github.com/jmatth/HackRU).
+
+## HackRU 2014
+
+The first HackRU with a database is Spring 2014's. It used SQLite and PHP.
+It's [on a personal GitHub](https://github.com/kylejson/hackRu-s14) and a version [is live online](http://www.kylejson.com/hackRU14/index.html).
+
+The fall site is also up [online](http://www.kylejson.com/hackRU142/index.html) and seems
+to be the same PHP code base.
+
 ## RU on Rails
 
-HackRU became, I'm told, a Ruby-on-rails application.
-This must've lasted for some time...
+A Heroku-deployed [rails app](https://github.com/RutgersRoboticsResearch/HackRu-Fall-2015)
+ran HackRU for 2015 - seemingly the Spring and the Fall.
+
+This is the first time a clear MVC pattern can be seen. All the future HackRUs seem to have this, though may be not LCS.
 
 ## Flask RU
 
@@ -63,8 +66,10 @@ features (most old and a few new).
 Hence, instead of summarizing that, I want to pick a bone: HackRU
 is not so complicated that we needed 4 different backends.
 
+## The Sad Story
+
 The only re-write that was a technical necessity is perhaps the initial
-Ruby-on-rails one (though, arguably, in a few years, that would need
+Ruby-on-rails or PHP one (though, arguably, in a few years, that would need
 a re-write as a maintainability issue). This is because MLH sign-in was
 needed.
 
@@ -79,5 +84,12 @@ code-base were uncomfortable with it.
 This needs to stop and there are two things that might do it:
 1. Documentation.
 1. Integration of underclassmen.
+
 Nobody should assume that other people are comfortable with code that is not
 theirs. Most of us are talented or cocky enough to think that our implementation is the best one and re-writing is better than maintaining.
+
+### 2012 Code Samples
+
+I could not find the main site, but under the HackRU organization,
+this very one, there were [some skeletons for coding and
+a schedule.](https://github.com/HackRU/2012)
