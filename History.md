@@ -24,6 +24,14 @@ At this point, there was also a resume drop in php.
 
 The fall 2013 site [relocated yet again](https://github.com/jmatth/HackRU).
 
+### 2012 Spring Code Samples
+
+I could not find the main site, but under the HackRU organization,
+this very one, there were [some skeletons for coding and
+a schedule.](https://github.com/HackRU/2012)
+
+This would be the second HackRU and is an idea we have yet to fully implement or update.
+
 ## HackRU 2014
 
 The first HackRU with a database is Spring 2014's. It used SQLite and PHP.
@@ -32,22 +40,22 @@ It's [on a personal GitHub](https://github.com/kylejson/hackRu-s14) and a versio
 The fall site is also up [online](http://www.kylejson.com/hackRU142/index.html) and seems
 to be the same PHP code base.
 
-## RU on Rails
+## RU on Rails: 2015
 
 A Heroku-deployed [rails app](https://github.com/RutgersRoboticsResearch/HackRu-Fall-2015)
 ran HackRU for 2015 - seemingly the Spring and the Fall.
 
 This is the first time a clear MVC pattern can be seen. All the future HackRUs seem to have this, though may be not LCS.
 
-## Flask RU
+## Flask RU: 2016
 
 We find Spring 2016 and Fall 2016's flask site [in a personal GitHub](https://github.com/sakib/hackru).
 
 This supports MLH sign-up and many of the features in LCS.
 
-## Camelot
+## Camelot: 2017
 
-From Spring 2016, another re-write of HackRU took over: Camelot.
+From Spring 2017, another re-write of HackRU took over: Camelot.
 This moved the code to JavaScript from Flask and Python.
 It used express and moved HackRU off SQL and onto MongoDB.
 The best back-up of Camelot is archived [under the frontend repo](https://github.com/HackRU/frontend/tree/HackRU-Spring-2017)
@@ -58,10 +66,12 @@ and the last frontend is [this commit on the frontend repo](https://github.com/H
 The last feature added here was a voting system so that organizers and
 directors could read applications and accept the best.
 
-## LCS
+## LCS: the Future?
 
 The current code is all LCS code - so this whole wiki describes all the
 features (most old and a few new).
+
+LCS is unique in that it's also run HackHERS 2018 and HackRU Spring 2018.
 
 Hence, instead of summarizing that, I want to pick a bone: HackRU
 is not so complicated that we needed 4 different backends.
@@ -85,11 +95,5 @@ This needs to stop and there are two things that might do it:
 1. Documentation.
 1. Integration of underclassmen.
 
-Nobody should assume that other people are comfortable with code that is not
-theirs. Most of us are talented or cocky enough to think that our implementation is the best one and re-writing is better than maintaining.
-
-### 2012 Code Samples
-
-I could not find the main site, but under the HackRU organization,
-this very one, there were [some skeletons for coding and
-a schedule.](https://github.com/HackRU/2012)
+Though every HackRU backend has hoped to be the last, we hope the above
+two policies will make this be the final state of HackRU's backend.
