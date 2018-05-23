@@ -14,7 +14,7 @@ It's called the **L**udicrous **C**ard **S**ystem since, ludicrously, it's run t
 
 ## When LCS?
 
-We should respect our history. See [history.md](history.md) for more!
+We should respect our history. See [history](History) for more!
 
 This is the current end of a long line of HackRU backends and websites.
 

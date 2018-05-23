@@ -1,0 +1,83 @@
+# The History of LCS
+:q
+
+In which we pay our respect to our ancestors.
+
+The upcoming HackRU is the 15th. In fact,
+HackRU is the third oldest collegiate hackathon.
+(Or so I've been told.)
+
+The first HackRU was in the Fall of 2011.
+The oldest code I could find is a tad newer,
+[for the third HackRU.](https://github.com/sameenjalal/HackRU/commit/ffa529064c423c20689a11235a8392882a2d0f33)
+From there, every new webmaster made their own
+mark on HackRU until this repository.
+
+## Eventbrite RU
+
+HackRU was first run as an eventbrite.
+The source code for the static site is [on GitHub](https://github.com/sameenjalal/HackRU).
+
+## 2012 Code Samples
+
+I could not find the main site, but under the HackRU organization,
+this very one, there were [some skeletons for coding and
+a schedule.](https://github.com/HackRU/2012)
+
+## Eventbrite until Fall 2013
+
+The above repo was forked and updated until 2013.
+[For some reason, it's under USACS.](https://github.com/usacs/HackRU)
+
+At this point, there was also a resume drop in php.
+
+## RU on Rails
+
+HackRU became, I'm told, a Ruby-on-rails application.
+This must've lasted for some time...
+
+## Flask RU
+
+We find Spring 2016 and Fall 2016's flask site [in a personal GitHub](https://github.com/sakib/hackru).
+
+This supports MLH sign-up and many of the features in LCS.
+
+## Camelot
+
+From Spring 2016, another re-write of HackRU took over: Camelot.
+This moved the code to JavaScript from Flask and Python.
+It used express and moved HackRU off SQL and onto MongoDB.
+The best back-up of Camelot is archived [under the frontend repo](https://github.com/HackRU/frontend/tree/HackRU-Spring-2017)
+since for Fall 2017, the website was divided into a frontend and a backend.
+The last Camelot backend [is on this GitHub](https://github.com/HackRU/LCS/tree/Camelot-saved)
+and the last frontend is [this commit on the frontend repo](https://github.com/HackRU/frontend/commit/d60d1e31a358c1679f14a50a9cd632e0a76e786a).
+
+The last feature added here was a voting system so that organizers and
+directors could read applications and accept the best.
+
+## LCS
+
+The current code is all LCS code - so this whole wiki describes all the
+features (most old and a few new).
+
+Hence, instead of summarizing that, I want to pick a bone: HackRU
+is not so complicated that we needed 4 different backends.
+
+The only re-write that was a technical necessity is perhaps the initial
+Ruby-on-rails one (though, arguably, in a few years, that would need
+a re-write as a maintainability issue). This is because MLH sign-in was
+needed.
+
+This leads to a problem, specifically a flaw in the Camelot to LCS
+re-write. Because while the FaaS architecture may be "sexy" or whatever,
+it is needless work. The only reason the effort was put in was because
+nobody sat down and documented the shit out of their code-base.
+So nobody knew what to expect. Camelot could've been everything LCS is
+and likely more. But nothing was documented, so inheritors of the
+code-base were uncomfortable with it.
+
+This needs to stop and there are two things that might do it:
+1. Documentation.
+1. Integration of underclassmen.
+Nobody should assume that other people are comfortable with code that is not
+theirs. Most of us are talented or cocky enough to think that our implementation is the best one and re-writing is better than maintaining.
