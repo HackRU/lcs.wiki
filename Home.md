@@ -1,7 +1,7 @@
 # LCS
 
 A registration backend primarily for hackathons. This sits on the web as an API that lets you integrate a website and mobile applications.
-We also support QR-code based registration so that hackers (or attendees) can sign-in using QR codes.
+We also support QR-code based registration so that hackers (or attendees) can sign-in at the event using QR codes.
 
 We hope that anybody can use this API throughout the hackathon - even hackers to enrich their apps with live data.
 
@@ -33,7 +33,7 @@ separate service for registered users.
 
 You'll read the data and manipulate things the API lets you.
 
-The instructions are partitioned into an example, general ideas, and an API doc.
+The instructions are partitioned into an example, [general ideas](Using LCS), and an API doc.
 
 ### Making your own version
 
@@ -41,3 +41,13 @@ This is if you're running your own registration and don't want data from other e
 Then you need to worry about a lot of features and third party APIs our API uses.
 
 You'll also be able to make policy decisions. We'll let you know about those.
+
+We have [deployment instructions](Deploying) and a quick overview of the codebase.
+
+## The Future
+
+We hope there is one...
+
+There are a few small features that need testing and one that needs existence.
+
+Otherwise, the key goal is maintenance and documentation.

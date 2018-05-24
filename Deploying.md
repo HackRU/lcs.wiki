@@ -139,7 +139,7 @@ Needed for:
 
 First, add the API. You have to do some non-trivial google-API-fu which I'll leave
 [up to Google](https://developers.google.com/calendar/quickstart/python) to poorly document.
-**You only need step 1.**
+**You only need step 1 in the google quickstart** - we did the rest of the copy-pasting already.
 
 On your favorite UNIX-like shell (Mac, Linux, the average in-flight entertainment system, etc.),
 you basically run the following (assuming you're in the LCS directory and have done the previous step (step 1 - you don't need sparkpost or MLH here.)):
