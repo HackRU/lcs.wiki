@@ -3,7 +3,7 @@
 
 **For Users**
 
- - [Using LCS](Using LCS)
+ - [Using LCS](Using-LCS)
 
 **For Implementors**
 

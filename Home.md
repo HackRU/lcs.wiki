@@ -10,7 +10,12 @@ We rely on AWS to provide the hardware at the right time - we're using FaaS (**F
 
 ## Why LCS?
 
-It's called the **L**udicrous **C**ard **S**ystem since, ludicrously, it's run two hackathons, and the goal is for frontends (apps, sites, bots, commandline interfaces, a plugin into Tony Stark's JARVIS, etc.) to have a "card" system where information is formatted into cards and the most relevant ones pop-up as needed.
+It's called the **L**udicrous **C**ard **S**ystem since, ludicrously, it's run two hackathons,
+and the goal is for frontends (apps, sites, bots, commandline interfaces, a plugin into Tony Stark's JARVIS, etc.)
+to have a "card" system where information is formatted into cards and the most relevant ones pop-up as needed.
+Emphasis on the double-quotes: these cards are an idea, not physical (or CSS-based) cards.
+By having the API, we hope to facilitate providers of information - to help them guarantee that they're displaying
+information to the right people at the right time.
 
 ## When LCS?
 
