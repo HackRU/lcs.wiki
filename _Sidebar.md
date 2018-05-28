@@ -1,5 +1,5 @@
-[Home](Home)
-[The History of LCS](History)
+ - [Home](Home)
+ - [The History of LCS](History)
 
 **For Users**
 
