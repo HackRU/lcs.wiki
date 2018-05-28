@@ -88,6 +88,7 @@ The three categories are split by the following predicates (for endpoints where 
 The endpoints' usability varies by the user privilege levels.
 Create is a weird endpoint: it elevates public users to hacker users, but has no use-case for those who intend to use LCS as public people in no way affiliated to the hackathon.
 So, generally, the below is based on intent when the predicates above are not applicable (otherwise the predicates above are the guidelines implemented in the code).
+
 | Endpoint URL | Public Use | Hacker Use | Organizer Use |
 | --- | --- | --- | --- |
 | /authorize | No use | Every use - logging in | Every use - logging in |
