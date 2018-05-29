@@ -16,6 +16,32 @@ In addition to the above features, there are a few extra things:
  - QR codes.
  - Announcement endpoints.
 
+This has a few general ideas, not very many details.
+This discusses various aspects:
+ - [API Overview](#API-Overview) with a TL;DR on the API endpoints.
+ - [User Flow](#General-User-Flow) with the endpoints, MLH details, and logging out.
+ - [User Privileges](#User-Privileges) outlining the types of users and what they can do.
+ - [The User Object](#The-User-Object) explains the fields to be expected in a user. Also notes who can alter and read it.
+   There is some detail on more advanced updates (forgotten passwords and promotions) too.
+ - [Relevant Mongo docs](#The-Arbitrariness-of-Queries) outlining the queries that can be made.
+
+## API Overview
+
+| Endpoint URL | Use | Docs link |
+| --- | --- | --- |
+| /authorize | Log in a current user - gets a session token | TBD |
+| /create | Create a new user | TBD |
+| /mlhcallback | The mlh hook-in so that users can use MLH to log in | TBD |
+| /validate | Validate a session token | TBD |
+| /update | Update a user | TBD |
+| /qr | Get a QR code | TBD |
+| /consume | Consume a magic link. Lets users update passwords or promote users | TBD |
+| /createmagiclink | Lets a user make a magic link | TBD |
+| /dayof-events | Read events at the hackathon | TBD |
+| /dayof-slack | Read slack messages at the hackathon | TBD |
+| /send-emails | Lets users (mostly administrators) send emails | TBD |
+| /read | Can read any user information - depending on privilege | TBD |
+
 ## General User Flow
 
 In general, users will go through the following flow:
@@ -95,13 +121,80 @@ So, generally, the below is based on intent when the predicates above are not ap
 | /create | No use | Every use - logging in the first time | No use (there's no way to automatically become an admin) |
 | /mlhcallback | No use | Every use - logging in | No use for creation, logging in (there's no way to automatically become an admin) |
 | /validate | No use | Every use - checking a token | Every use - checking a token |
-| /update | No use | Limited use - can update own information | Every use - arbitrary personal and DB updates |
+| /update | No use | Limited use - can update certain own information, [here is a field-by-field guide](#The-User-Object) | Every use - arbitrary personal and DB updates |
 | /qr | Every use - to get a QR | Every use - to get a QR | Every use - to get a QR |
 | /consume | No use | Every use - can use it to change passwords or gain promotions  | Every use - password changes or promotions (technically promotions are not applicable in LCS, but may be to third party apps) |
 | /createmagiclink | No use | Limited use - can create links for forgotten passwords only if they have a non-MLH account | Can create any creatable link (no password recovery for MLH users - that's an MLH problem) |
 | /dayof-events | Every use - read events at the hackathon | Every use - read events at the hackathon | Every use - read events at the hackathon |
 | /dayof-slack | Every use - read slack messages at the hackathon | Every use - read slack messages at the hackathon | Every use - read slack messages at the hackathon |
 | /send-emails | No use | Can send 1 email to themselves | Every use - send emails to a mailing list (either an explicit list or an arbitrary query) with a list of links that can be provided per recipient. |
-| /read | Limited use - can aggregate or read non-identifiable information. | Limited use - can read any personal information and any non-identifiable information | Every use - can read or aggregate anything |
+| /read | Limited use - can aggregate or read non-identifiable information, [here is a field-by-field guide](#The-User-Object).  | Limited use - can read any personal information and any non-identifiable information | Every use - can read or aggregate anything |
+
+## The User Object
+
+"Publicly readable" means that anybody can read it and "self-update allowed" means that the user can update it.
+
+| Field | Type | What? | Publicly readable | Self-update Allowed |
+| --- | --- | --- | --- | --- |
+| email | `string` (in HTML, `<input type="email">` | The user's email, a UID in the DB. | No | No |
+| role | `object` (more like `HashMap<String, Boolean>` if you speak Java) | The user's role ([details above](#User-Privileges)). | Yes | No (see below) |
+| votes | `int` | The "votes" that a hacker should be let in to HackRU. | Yes | No |
+| password | `string` (always hashed!) | No | No (see below) |
+| github | `string` | The user's github handle (optional) | Yes | Yes |
+| major | `string` | The user's major (optional) | Yes | Yes |
+| short_answer | `string` | The user's short answer  - used for user selection in HackRU | Yes | Yes |
+| shirt_size | `string` | The user's shirt size (optional) | Yes | Yes |
+| first_name | `string` | The user's first name (optional) | No | Yes |
+| last_name | `string` | The user's last name (optional) | No | Yes |
+| dietary_restrictions | `string` | The user's dietary restrictions (optional) | Yes | Yes |
+| special_needs | `string` | The user's special needs (optional) | Yes | Yes |
+| date_of_birth | `string` (formatted `YYYY-MM-DD`, courtesy of MLH) | The user's date of birth (optional) | Yes | Yes |
+| school | `string` | The user's school (optional) | Yes | Yes |
+| grad_year | `string` | The user's graduation year (optional) | Yes | Yes |
+| gender | `string` | The user's gender (optional) | Yes | Yes |
+| registration_status | `string` (really an enum) | The user's registration status [with it's own FSM](#Registeration-Status-FSM) | Yes | Sometimes |
+| level_of_study | `string` | The user's level of study (optional) | Yes | Yes |
+| mlh | `boolean` | Whether the user used mlh | Yes | No |
+| day_of | `object` (like a `HashMap<String, Integer>`) | The day-of details of the user | Yes | No |
+
+This is the default object:
+```
+    doc = { #event is the JSON passed in with all the parameters.
+        "email": u_email, # this field must be here.
+        "role": { #we enforce that the user is a hacker.
+            "hacker": True,
+            "volunteer": False,
+            "judge": False,
+            "sponsor": False,
+            "mentor": False,
+            "organizer": False,
+            "director": False
+        },
+        "votes": 0,
+        "password": password, #this is mandatory and will always be hashed.
+        "github": event.get("github", ''),
+        "major": event.get("major", ''),
+        "short_answer": event.get("short_answer", ''),
+        "shirt_size": event.get("shirt_size", ''),
+        "first_name": event.get("first_name", ''),
+        "last_name": event.get("last_name", ''),
+        "dietary_restrictions": event.get("dietary_restrictions", ''),
+        "special_needs": event.get("special_needs", ''),
+        "date_of_birth": event.get("date_of_birth", ''),
+        "school": event.get("school", "Rutgers University"),
+        "grad_year": event.get("grad_year", ''),
+        "gender": event.get("gender", ''),
+        "registration_status": event.get("registration_status", "waitlist" if not is_not_day_of else "unregistered"),
+        "level_of_study": event.get("level_of_study", ""),
+        "mlh": mlh, #we know this, depending on how the function is called.
+        "day_of":{
+            "checkIn": False
+        }
+    }
+```
 
 ## The Arbitrariness of Queries
+
+When a query is allowed to be arbitrary, it means subtly different things.
+An arbitrary read is a [mongo aggregate](https://docs.mongodb.com/manual/reference/operator/aggregation-pipeline/)
+and the update allows for any [mongo update](https://docs.mongodb.com/manual/reference/method/db.collection.update/).
