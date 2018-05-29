@@ -38,7 +38,7 @@ separate service for registered users.
 
 You'll read the data and manipulate things the API lets you.
 
-The instructions are partitioned into an example, [general ideas](Using-LCS), and an API doc.
+The instructions are partitioned into [an example](LCS-Example), [general ideas](Using-LCS), and an API doc.
 
 ### Making your own version
 

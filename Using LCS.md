@@ -149,7 +149,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | school | `string` | The user's school (optional) | Yes | Yes |
 | grad_year | `string` | The user's graduation year (optional) | Yes | Yes |
 | gender | `string` | The user's gender (optional) | Yes | Yes |
-| registration_status | `string` (really an enum) | The user's registration status [with it's own FSM](#registeration-status-fsm) | Yes | Sometimes |
+| registration_status | `string` (really an enum) | The user's registration status [with it's own FSM](#the-registeration-fsm) | Yes | Sometimes |
 | level_of_study | `string` | The user's level of study (optional) | Yes | Yes |
 | mlh | `boolean` | Whether the user used mlh | Yes | No |
 | day_of | `object` (like a `HashMap<String, Integer>`) | The day-of details of the user | Yes | No |
@@ -216,9 +216,9 @@ a separate call to create may be required.
 
 ## The Registration FSM
 
-![I hope you see a graph...](https://g.gravizo.com/svg?digraph%20G%20{unregistered-%3Eregistered;registered-%3Erejected[style=dashed;label=%22Admin%20only%22];registered-%3Econfirmation[style=dashed;label=%22Admin%20only%22];registered-%3Ewaitlist[style=dashed;label=%22Admin%20only%22];rejected-%3Echecked_in[style=dashed;label=%22Admin%20only%22];confirmation-%3Ecoming;confirmation-%3Enot_coming;coming-%3Enot_coming;coming-%3Econfirmed[style=dashed;label=%22Admin%20only%22];coming-%3Echecked_in[style=dashed;label=%22Admin%20only%22];not_coming-%3Ecoming;not_coming-%3Ewaitlist[style=dashed;label=%22Admin%20only%22];waitlist-%3Echecked_in[style=dashed;label=%22Admin%20only%22];confirmed-%3Echecked_in[style=dashed;label=%22Admin%20only%22]})
+![I hope you see a graph...](https://g.gravizo.com/svg?digraph%20G%20{unregistered-%3Eregistered;registered-%3Erejected[style=dashed;label=%22Admin%20only%22];registered-%3Econfirmation[style=dashed;label=%22Admin%20only%22];registered-%3Ewaitlist[style=dashed;label=%22Admin%20only%22];rejected-%3Echecked_in[style=dashed;label=%22Admin%20only%22];confirmation-%3Ecoming;confirmation-%3Enot_coming;coming-%3Enot_coming;coming-%3Econfirmed[style=dashed;label=%22Admin%20only%22];not_coming-%3Ecoming;not_coming-%3Ewaitlist[style=dashed;label=%22Admin%20only%22];waitlist-%3Echecked_in[style=dashed;label=%22Admin%20only%22];confirmed-%3Echecked_in[style=dashed;label=%22Admin%20only%22]})
 
-The edges labelled "Admin only" are updates that only [an organizer user](#user-privileges) can make.
+The dashed edges labelled "Admin only" are updates that only [an organizer user](#user-privileges) can make.
 
 An explanation of the states:
  - Unregistered: The user hasn't agreed to our terms and conditions (the MLH ones) and the MLH code of conduct. We cannot accept them.
