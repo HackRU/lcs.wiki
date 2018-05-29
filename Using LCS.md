@@ -216,7 +216,7 @@ a separate call to create may be required.
 
 ## The Registration FSM
 
-![I hope you see a graph...](https://g.gravizo.com/svg?digraph G(unregistered->registered;registered->rejected[label="Admin only"];registered->confirmation[label="Admin only"];registered->waitlist[label="Admin only"];rejected->checked-in[label="Admin only"];confirmation->coming;confirmation->not-coming;coming->not-coming;coming->confirmed[label="Admin only"];coming->checked-in[label="Admin only"];not-coming->coming;not-coming->waitlist[label="Admin only"];waitlist->checked-in[label="Admin only"];confirmed->checked-in[label="Admin only"]))
+![I hope you see a graph...](https://g.gravizo.com/svg?digraph%20G%20{unregistered-%3Eregistered;registered-%3Erejected[style=dashed;label=%22Admin%20only%22];registered-%3Econfirmation[style=dashed;label=%22Admin%20only%22];registered-%3Ewaitlist[style=dashed;label=%22Admin%20only%22];rejected-%3Echecked_in[style=dashed;label=%22Admin%20only%22];confirmation-%3Ecoming;confirmation-%3Enot_coming;coming-%3Enot_coming;coming-%3Econfirmed[style=dashed;label=%22Admin%20only%22];coming-%3Echecked_in[style=dashed;label=%22Admin%20only%22];not_coming-%3Ecoming;not_coming-%3Ewaitlist[style=dashed;label=%22Admin%20only%22];waitlist-%3Echecked_in[style=dashed;label=%22Admin%20only%22];confirmed-%3Echecked_in[style=dashed;label=%22Admin%20only%22]})
 
 The edges labelled "Admin only" are updates that only [an organizer user](#user-privileges) can make.
 
