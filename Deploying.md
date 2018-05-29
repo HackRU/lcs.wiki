@@ -11,18 +11,18 @@ talks, games, and other day-of events, we provide a way for hackers to see slack
 [Google Calendar](https://developers.google.com/calendar/) lets us show upcoming events on the dashboard as well,
 letting hackers see events on their own time. Each are detailed further in step 1.
 
-### Step 0: the DB
+## Step 0: the DB
 
 We currently don't have SQL compatibility. This is intentional: hackathons aren't run with enough foresight to justify a rigid schema. Hence, we intend this to be run with Mongo. Hence, the first step is to have a mongo instance up and running. We used [mLab](https://mlab.com/) for convenience, but host as you wish.
 
 Just remember to host the DB in a way that is always accessible.
 
-### Step 1: Preparing AWS
+## Step 1: Preparing AWS
 
 There are two mini-steps: preparing the code and putting it on AWS.
 Both are straight-forward.
 
-#### Preparing the Code
+### Preparing the Code
 
 On a UNIX-like shell (Linux, Mac, probably Solaris if you roll that way, and certain BSD things I know nothing about),
 you more or less run the following:
@@ -53,7 +53,7 @@ We'll have more on this.
 When deploying a file, all you need to do is issue: `./deploy.sh #files here`.
 We'll explain which endpoints need which files in the next section.
 
-#### Getting the Code on AWS
+### Getting the Code on AWS
 
 The general procedure is as follows:
 1. [Make a lambda](https://docs.aws.amazon.com/lambda/latest/dg/get-started-create-function.html).
@@ -84,12 +84,12 @@ You'll have to repeat the four steps above for each endpoint in the API.
 **Important**: when I say _deploy an endpoint_ I mean that you should follow the 4 steps above
 for the row corresponding to the endpoint I'm on about.
 
-### Step 2: Preparing Third Parties
+## Step 2: Preparing Third Parties
 
 These can happen in any order. Depending on the way you'd like to run the hackathon, most (if not all) are optional.
 We'll mention features that you'll miss should you choose not to use a third party.
 
-#### MLH
+### MLH
 
 Needs and needed for:
 * mlhcallback endpoint.
@@ -111,7 +111,7 @@ MLH = {
 Deploy the mlhcallback endpoint and feel free to test out your implementation
 through MLH.
 
-#### Sparkpost
+### Sparkpost
 
 Needed for:
 * send-emails
@@ -132,7 +132,7 @@ them correctly.
 
 Redeploy the send-emails and createmagiclink endpoints for everything to work.
 
-#### Google Calendar
+### Google Calendar
 
 Needed for:
 * dayof-events
@@ -152,7 +152,7 @@ cp /tmp/calendar-python-quickstart.json .
 Then upload the `dep.zip` to your /dayof-events lambda.
 You'll have to include that JSON file on every redeploy of the dayof-events endpoint.
 
-#### Slack
+### Slack
 
 Needed for:
 * dayof-slack
