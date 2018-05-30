@@ -1,5 +1,7 @@
 # Example Uses
 
+## There are already examples... [Nani](https://www.youtube.com/watch?v=vxKBHX9Datw)?!
+
 The best examples are the many frontends already used at HackRU.
 
 The current web frontend is [here](https://github.com/HackRU/frontend) and every API invocation can be found [with a quick search](https://github.com/search?utf8=%E2%9C%93&q=fetch+repo%3AHackRU%2Ffrontend+extension%3Ajs&type=Code&ref=advsearch&l=&l=).

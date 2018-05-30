@@ -5,6 +5,7 @@
 
  - [Using LCS](Using-LCS)
  - [Examples](LCS-Example)
+ - [API Docs](LCS-API-Endpoints)
 
 **For Implementors**
 
