@@ -111,3 +111,185 @@ If you get redirected to, one of two things are in the query parameters:
  - `error=Could not log you in. Be sure you signed up with MLH, not us.` if something went wrong.
    Note that this is the only possible error: if MLH gave us back some sort of trash it's since the user didn't
    use MLH in the first place: they used LCS.
+
+## /validate
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+    "email": "somebody@somewhere.com",
+    "token": "the authentication token string"
+}
+```
+
+**Returns**:
+
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| Invalid data submission | `Data not submitted` | 400 | `Text/plain` |
+| User email not found | `Email not found` | 400 | `Text/plain` |
+| User token expired | `Authentication token is invalid` | 400 | `Text/plain` |
+| Success | The data submitted | 200 | `Application/JSON` |
+
+## /update
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+  updates : {'$set': {'grad_year': 2020}},
+  user_email: "somehacker@email_server.thing",
+  auth_email: "somehacker@email_server.thing",
+  auth: "the auth token"
+}
+```
+This changes the Graduation year of the hacker (with email `somehacker@your_hackathon.org`)
+to `2020` (assuming the auth token is valid).
+
+```
+{
+  updates : {'$set': {'registration_status': 'checked-in'}},
+  user_email: "somehacker@email_server.thing",
+  auth_email: "some_admin_email@your_hackathon.org",
+  auth: "the auth token"
+}
+```
+This changes the registration status of the user `somehacker@your_hackathon.org` if the
+user (admin - that is director or organizer) is `some_admin_email@your_hackathon.org` and the token
+is valid for the admin. We discuss the details of the permissions [where we discuss the user object](Using-LCS#the-user-object).
+
+**Auth email vs. user email**: In order to prevent users from updating their own status or letting any sort of malicious
+changes to a hacker's data, we distinguish updates between those allowed for admins and those allowed for hackers.
+The "auth email" is the email of the person performing the updates and the "user email" is the email of the user being updated.
+
+**Mongo docs (what `$set` is about)**: So this endpoint actually allows for any individual update (uniquely determining who to update by email).
+[So we differ to Mongo to explain the operations you can put.](https://docs.mongodb.com/manual/reference/method/db.collection.update/).
+Most fields are all or nothing: if you can update the field, you can do anything to it. The only exception is the registration status
+which has [its own FSM](Using-LCS#the-registration-fsm) that determines update permissions.
+
+**Silent failures**: If the change is not permitted by a validation issue, the endpoint silently does not change the field in question.
+Every field is considered separately - so if an update is more advanced, it may only partially go through. [Check the user object](Using-LCS#the-user-object)
+for details on whether the hacker can update the status or if an admin is needed.
+
+**Returns**:
+
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| Email, auth email or token (auth) not given | `Data not submitted.` | 400 | `Text/plain` |
+| Auth email is not found | `Auth email not found.` | 400 | `Text/plain` |
+| Auth token is not found | `Authentication token not found.` | 400 | `Text/plain` |
+| Auth email is not the hacker email and is not that of an admin | `Permission Denied` | 403 | `Text/plain` |
+| Hacker email not found | `User email not found` | 400 | `Text/plain` |
+| Success | `Successful Request` | 200 | `Text/plain` |
+
+## /qr
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+  'email': 'someemail@some.place',
+  'background': [0xe8, 0xf6, 0xfc],
+  'color': [0x25, 0x47, 0x9e]
+  'fgOpacity': 0xff,
+  'bgOpacity': 0xff,
+}
+```
+
+or (overriding `bgOpacity`):
+
+```
+{
+  'email': 'someemail@some.place',
+  'background': [0xe8, 0xf6, 0xfc],
+  'color': [0x25, 0x47, 0x9e]
+  'transparentBackground': true,
+}
+```
+
+or, minimally:
+
+```
+{
+  'email': 'someemail@some.place',
+}
+```
+
+**Opacity precedence**: The `transparentBackground` field overrides `bgOpacity`.
+
+**Returns**:
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| Email not given | `Invalid request format.` | 400 | `Text/plain` |
+| Literally anything else | A QR code, base 64 encoded. The background and foreground default to white and black. | 200 | `Text/plain` |
+
+## /consume
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+  link: 'the randomly generated magic link',
+  email: 'hacker@email.thing',
+  token: 'the auth token'
+}
+```
+
+**More on the use**: Remember to see [the general docs](Using-LCS#changing-passwords-and-promotions)
+for how this interacts with the other endpoints to create its own updating system.
+
+**Returns**:
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| link not given | `No magic link provided` | 400 | `Text/plain` |
+| link not found | `Invalid magiclink` | 400 | `Text/plain` |
+| The user is an MLH user (so we do not have control over their password) | `Please change your password through MLH` | 400 | `Text/plain` |
+| The user email is not found | `We could not find that email` | 400 | `Text/plain` |
+| A login issue occurred in handling the link (for a role update) | `Failed to update: please login again.` | 400 | `Text/plain` |
+| Password has been updated | `Successfully updated your password` | 200 | `Text/plain` |
+| Role has been updated | `Successfully updated your role` | 200 | `Text/plain` |
+
+## /createmagiclink
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+
+For a forgotten password:
+```
+{
+  email: "some@email.thing,
+  forgot: true
+}
+```
+and to promote users:
+```
+{
+  email: "some@email.thing,
+  "token": "the user's token",
+  "numLinks": 3,
+  "permissions": ["director", "judge", "organizer", "volunteer", "mentor"]
+}
+```
+The `numLinks` parameter is optional.
+
+**More on the use**: Remember to see [the general docs](Using-LCS#changing-passwords-and-promotions)
+for how this interacts with the other endpoints to create its own updating system. Also note
+that admins and hackers have very different uses: hackers may only request a password reset while
+admins may promote anybody. Additionally, there is no verification of the email being promoted and
+if that email is already that of a hacker.

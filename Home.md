@@ -56,3 +56,7 @@ We hope there is one...
 There are a few small features that need testing and one that needs existence.
 
 Otherwise, the key goal is maintenance and documentation.
+
+## Nutritional Information
+
+Salt content: 35% recommended value based on a 2000 Calorie diet.
