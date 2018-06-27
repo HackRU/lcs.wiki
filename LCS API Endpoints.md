@@ -280,16 +280,186 @@ For a forgotten password:
 and to promote users:
 ```
 {
-  email: "some@email.thing,
+  email: "some_director@your.hackathon",
   "token": "the user's token",
   "numLinks": 3,
-  "permissions": ["director", "judge", "organizer", "volunteer", "mentor"]
+  "permissions": ["director", "judge", "organizer", "volunteer", "mentor"],
+  "emailsTo": ["first_to_promote@their_email.com", "second_to_promote@their_email.com", "third_to_promote@their_email.com"]
 }
 ```
-The `numLinks` parameter is optional.
+The `numLinks` parameter is optional - 1 by default. The `emailsTo` is necessary to email the promoted users so that they may be promoted.
 
 **More on the use**: Remember to see [the general docs](Using-LCS#changing-passwords-and-promotions)
 for how this interacts with the other endpoints to create its own updating system. Also note
 that admins and hackers have very different uses: hackers may only request a password reset while
 admins may promote anybody. Additionally, there is no verification of the email being promoted and
 if that email is already that of a hacker.
+
+**Returns**:
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| Valid forgotten password case | `Forgot password link has been emailed to you` | 200 | `Text/plain` |
+| The user is an MLH user - we don't have their password | `Please use MLH to login.` | 400 | `Text/plain` |
+| The user is not a user - they must create an account | `Invalid email: please create an account.` | 400 | `Text/plain` |
+| The admin user did not provide enough information for the link | `You forgot some params try a again` | 400 | `Text/plain` |
+| The admin user was not enough of an admin | `Invalid permissions` | 400 | `Text/plain` |
+| The admin user could not be logged in | `Please input a proper auth token` | 400 | `Text/plain` |
+| Valid director link case | List of magic link objects - see below. | 200 | `Application/JSON` |
+
+The magic link object:
+```
+{
+  "permissions": ["director", "judge", "organizer", "volunteer", "mentor"]
+  "email": "someuser@your_hackathon.org"
+  "forgot": false,
+  "link": "a hashy boi",
+  "valid_until": "UTC time now + 3 hours"
+}
+```
+
+## /dayof-events
+
+**Method**: GET
+
+**Data**: JSON
+
+**Example Uses**:
+Just a plain ol' GET:
+```
+    GET http://your-deploy.execute.amazonaws.com/dayof-events
+```
+
+You can pass a `num_events` to influence the number of events shown (defaults to 10).
+
+**Returns**:
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| The calendar API is misconfigured | `Please interactively generate client secret file.` | 400 | `Text/plain` |
+| The calendar API returned an error | `Unable to get events.` | 400 | `Text/plain` |
+| Success | Google API events. The events are returned as [specified by google](https://developers.google.com/calendar/v3/reference/events/get). | 200 | `Application/JSON` |
+
+## /dayof-slack
+
+**Method**: GET
+
+**Data**: JSON
+
+**Example Uses**:
+Just a plain ol' GET:
+```
+    GET http://your-deploy.execute.amazonaws.com/dayof-slack
+```
+
+You can pass a `num_events` to influence the number of events shown (defaults to 10).
+
+**Returns**:
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| The slack API returned an error | `Unable to retrieve messages` | 400 | `Text/plain` |
+| The slack API returned no messages | `No messages found.` | 400 | `Text/plain` |
+| Success | Slack messages that are not "join" messages. The messages are returned as [specified by slack](https://api.slack.com/methods/channels.history). | 200 | `Application/JSON` |
+
+## /send-emails
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+
+A user emailing themselves:
+```
+{
+  "template": "some sparkpost template",
+  "recipients": ["some_email@your.hackathon"],
+  "email": "some_email@your.hackathon",
+  "token": "some hashy boi"
+}
+```
+
+A user (director) emailing two people:
+```
+{
+  "template": "some sparkpost template",
+  "recipients": ["some_email@your.hackathon", "some_other_email@your.hackathon"],
+  "email": "some_director@your.hackathon",
+  "token": "some hashy boi"
+}
+```
+
+A user (director) emailing by a query (are they a judge):
+```
+{
+  "template": "some sparkpost template",
+  "query": {'role.judge': true}
+  "email": "some_director@your.hackathon",
+  "token": "some hashy boi"
+}
+```
+
+A user (director) emailing people with personalised links:
+```
+{
+  "template": "some sparkpost template",
+  "recipients": ["some_email@your.hackathon", "some_other_email@your.hackathon"],
+  "links": ["https://your-hackathon.org/link-1", "https://your-hackathon.org/link-2"],
+  "email": "some_director@your.hackathon",
+  "token": "some hashy boi"
+}
+```
+
+**Constraints**: The query or a list of recipients that is not just the user's email itself can be submitted by directors only.
+Additionally, `links` can only be provided with recipients. This is since the number of results in a query cannot be known, so the correct
+number of links would likely not be provided.
+
+**Returns**:
+There are 4 classes of errors and the messages are rather self-explanatory:
+ - An issue with the invocation: either missing data or lacking permission. Note that users may only email themselves, directors can email anybody.
+   An empty list of recipients is caught here too.
+ - An issue with sparkpost: invalid templates, or any sort of malarchy. The error string will be from sparkpost except in deeply pathological cases.
+ - An issue with the query: if the user passes in a query, it might have an issue which will be reported.
+ - An issue with personalised links.
+
+# /read
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+
+There could be a user:
+```
+{
+  "email": "users_email@your_hackathon",
+  "token": "some hashy boi",
+  "query": {"shirt_size": "M"}
+}
+```
+
+and then they can aggregate (counting the registration statuses below):
+```
+{
+  "email": "users_email@your_hackathon",
+  "token": "some hashy boi",
+  "query": {"$group": {"_id": "registration_status", "count": {"$sum": 1}}},
+  "aggregate": true
+}
+```
+
+and there may not even be a user:
+```
+{
+  "query": {"$group": {"_id": "registration_status", "count": {"$sum": 1}}},
+  "aggregate": true
+}
+```
+
+See [the user object docs](Using-LCS#the-user-object) for more on what fields are revealed.
+
+**Returns**
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| No query provided. | `We query for your query.` | 400 | `Text/plain` |
+| Any other case. | A list of result documents. See [the user object docs](Using-LCS#the-user-object) for more on redacted fields.| 200 | `Applicaton/JSON` |
+
