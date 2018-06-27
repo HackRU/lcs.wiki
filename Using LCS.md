@@ -30,18 +30,18 @@ This discusses various aspects:
 
 | Endpoint URL | Use | Docs link |
 | --- | --- | --- |
-| /authorize | Log in a current user - gets a session token | TBD |
-| /create | Create a new user | TBD |
-| /mlhcallback | The mlh hook-in so that users can use MLH to log in | TBD |
-| /validate | Validate a session token | TBD |
-| /update | Update a user | TBD |
-| /qr | Get a QR code | TBD |
-| /consume | Consume a magic link. Lets users update passwords or promote users | TBD |
-| /createmagiclink | Lets a user make a magic link | TBD |
-| /dayof-events | Read events at the hackathon | TBD |
-| /dayof-slack | Read slack messages at the hackathon | TBD |
-| /send-emails | Lets users (mostly administrators) send emails | TBD |
-| /read | Can read any user information - depending on privilege | TBD |
+| /authorize | Log in a current user - gets a session token | [Here](LCS-API-endpoints#authorize) |
+| /create | Create a new user | [Here](LCS-API-endpoints#create) |
+| /mlhcallback | The mlh hook-in so that users can use MLH to log in | [Here](LCS-API-endpoints#mlhcallback) |
+| /validate | Validate a session token | [Here](LCS-API-endpoints#validate) |
+| /update | Update a user | [Here](LCS-API-endpoints#update) |
+| /qr | Get a QR code | [Here](LCS-API-endpoints#qr) |
+| /consume | Consume a magic link. Lets users update passwords or promote users | [Here](LCS-API-endpoints#consume) |
+| /createmagiclink | Lets a user make a magic link | [Here](LCS-API-endpoints#createmagiclink) |
+| /dayof-events | Read events at the hackathon | [Here](LCS-API-endpoints#dayof-events) |
+| /dayof-slack | Read slack messages at the hackathon | [Here](LCS-API-endpoints#dayof-slack) |
+| /send-emails | Lets users (mostly administrators) send emails | [Here](LCS-API-endpoints#send) |
+| /read | Can read any user information - depending on privilege | [Here](LCS-API-endpoints#read) |
 
 ## General User Flow
 

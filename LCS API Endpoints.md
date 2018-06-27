@@ -228,6 +228,7 @@ or, minimally:
 **Opacity precedence**: The `transparentBackground` field overrides `bgOpacity`.
 
 **Returns**:
+
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | Email not given | `Invalid request format.` | 400 | `Text/plain` |
@@ -252,6 +253,7 @@ or, minimally:
 for how this interacts with the other endpoints to create its own updating system.
 
 **Returns**:
+
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | link not given | `No magic link provided` | 400 | `Text/plain` |
@@ -296,6 +298,7 @@ admins may promote anybody. Additionally, there is no verification of the email 
 if that email is already that of a hacker.
 
 **Returns**:
+
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | Valid forgotten password case | `Forgot password link has been emailed to you` | 200 | `Text/plain` |
@@ -332,6 +335,7 @@ Just a plain ol' GET:
 You can pass a `num_events` to influence the number of events shown (defaults to 10).
 
 **Returns**:
+
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | The calendar API is misconfigured | `Please interactively generate client secret file.` | 400 | `Text/plain` |
@@ -353,6 +357,7 @@ Just a plain ol' GET:
 You can pass a `num_events` to influence the number of events shown (defaults to 10).
 
 **Returns**:
+
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | The slack API returned an error | `Unable to retrieve messages` | 400 | `Text/plain` |
@@ -458,6 +463,7 @@ and there may not even be a user:
 See [the user object docs](Using-LCS#the-user-object) for more on what fields are revealed.
 
 **Returns**
+
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | No query provided. | `We query for your query.` | 400 | `Text/plain` |
