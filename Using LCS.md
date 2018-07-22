@@ -144,6 +144,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | first_name | `string` | The user's first name (optional) | No | Yes |
 | last_name | `string` | The user's last name (optional) | No | Yes |
 | dietary_restrictions | `string` | The user's dietary restrictions (optional) | Yes | Yes |
+| travelling_from | `string` | A sub-object that explains the user travel data (optional) | Yes | Yes |
 | special_needs | `string` | The user's special needs (optional) | Yes | Yes |
 | date_of_birth | `string` (formatted `YYYY-MM-DD`, courtesy of MLH) | The user's date of birth (optional) | Yes | Yes |
 | school | `string` | The user's school (optional) | Yes | Yes |
@@ -189,6 +190,23 @@ This is the default object:
         }
     }
 ```
+
+### The travel information
+
+An example data looks somewhat like this:
+
+```json
+{
+    "is_real": true,
+    "formatted_addr": "New York, NY", //the address, validated by Google
+    "location": { //might be useful for some APIs
+        "lat": 42.31415, //the latitude
+        "lng": -78.2718 //the longitude
+    },
+    "mode": "car" //or "train" or "bus"
+}
+```
+
 
 ### Changing Passwords and Promotions
 
