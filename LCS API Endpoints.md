@@ -26,7 +26,7 @@ The general ideas include something like a [table of contents](Using-LCS#api-ove
 | Email or password not present in JSON. | `Invalid Request`| 400 | `Text/plain` |
 | No user with that email and password. | `invalid email,hash combo` | 403 | `Text/plain` |
 | The user is present, but used MLH. | `Please use MLH to log in.` | 403 | `Text/plain` |
-| The user is present, but the password does not match. | `Wrong Password` | 403 | `Text/plain` |
+| The user is present, but the password does not match. | `invalid email,hash combo` | 403 | `Text/plain` |
 | Successful login | `{"auth": { "token": "some token", "valid_until": "ISO date for 3 days from now", "email": "the email passed in"}}` | 200 | `Application/JSON` |
 
 **Notes**: The password is hashed in the processing - plain text is not in the DB.
@@ -196,6 +196,10 @@ for details on whether the hacker can update the status or if an admin is needed
 **Data**: JSON
 
 **Example JSON**:
+
+These examples work as encoded by python. In Javascript, you may have to provide
+the decimal equivalents to the hexcodes. It should never be a string, however.
+
 ```
 {
   'email': 'someemail@some.place',
