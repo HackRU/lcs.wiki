@@ -169,13 +169,13 @@ Here are all the instructions. This supposes that you have to launch at 10am on 
 1. Point your DNS at the bucket. The this record:
     - `A` with your domain name as the name and the s3 URL (that you just tested).
 1. (Day 1, 10:45 ish) Get an SSL certificate.
-    2. Go to [the place](https://aws.amazon.com/certificate-manager/) for the thing.
-    2. Enter your domain. The simplest entries are `*.your-domain.thing` and `your-domain.thing`.
+    1. Go to [the place](https://aws.amazon.com/certificate-manager/) for the thing.
+    1. Enter your domain. The simplest entries are `*.your-domain.thing` and `your-domain.thing`.
        This lets you secure any subdomain without certifying each one and is 100% legit.
-    2. Enter DNS validation if you're ready for it. (The email validator sends it to a pre-determined
+    1. Enter DNS validation if you're ready for it. (The email validator sends it to a pre-determined
        list of emails that you'd have to set up.) This means you'll have to set up a CNAME record in your DNS.
        You can set the time to live (TTL) to something low to reduce your wait time.
-    2. Wait. The validation can take up to an hour, depending on the DNS set-up and the TTL you set above.
+    1. Wait. The validation can take up to an hour, depending on the DNS set-up and the TTL you set above.
 1. (Day 1, 12pm latest) Set up cloudfront.
     Go to [the cloudfront place](https://console.aws.amazon.com/cloudfront/home?region=us-west-2#) and create a distribution.
     Set the following:
