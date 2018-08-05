@@ -313,14 +313,14 @@ useless chips to some other operator and so on until I get to r/Aww or whatever.
 But this means computers do it. And computers are great when stuff works, but stuff doesn't
 as told to us by some Murphy dude and his law. So now, it's not a human trying to connect you
 and who can communicate their condolences that a storm took out the one wire to the one computer
-that has your dreamy r/Aww; it's a computer that quietly shrugs its shoulders and tells yours
-"sucks." Then all yours does is try again. May be it'll get a different route. May be it'll work.
+that has my dreamy r/Aww; it's a computer that quietly shrugs its shoulders and tells mine
+"sucks." Then all mine does is try again. May be it'll get a different route. May be it'll work.
 May be the old message was just a bit slow, and actually made it and is on the way back.
 But instead of an operator, you get computers trying their best and they can't tell you
 all their problems. So you really don't know what's up with the internet. Serves us right for
 hacking our phone lines so that computers could chat.
 
-And even the polite human voices that were mean to chat on phones suck sometimes. So they suck
+And even the polite human voices that were meant to chat on phones suck sometimes. So they suck
 more on the internet. Just as somebody can call you and claim to be a loan firm in desperate need
 of your SSN, websites can pretend to be your bank. People can tap into phone lines too.
 So too can the web routers. So you're trying to shout your bank information in a secret code
@@ -336,7 +336,7 @@ the right version.
 
 To top it, people know that this process is dumb. So everybody does their own thing to try to make it make
 sense, because to understand the whole mess would probably entail a PhD or two. But each person must not only
-be a trusted broker of... trust, but be able to tell everybody who they are. And they have their own jargon,
+be a trusted broker of trust, but be able to tell everybody who they are. And they have their own jargon,
 preferences and policies.
 
 So the web sucks and deploying onto it securely is still a bit of an ogre.
