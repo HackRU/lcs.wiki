@@ -6,9 +6,10 @@ First, we answer the questions:
  - [How](#how)
 
 We then have more explicit instructions with best practices,
-timings, and details. We have two ways:
+timings, and details. We have three ways:
  - [AWS](#aws-step-by-step)
  - [Roll your own](#roll-your-own)
+ - [Github](#the-github.io-alternative)
 
 ## What
 
@@ -191,7 +192,7 @@ Here are all the instructions. This supposes that you have to launch at 10am on 
     - `CNAME` - the thing you had for DNS validation when getting the certificate before.
 1. (Day 1, 9:15 pm) Point the names server to the `NS` record in route 53. DNS propagation can take a while.
    You should keep going to your domain and ensuring that `http://your-domain.thing` redirects to `https://your-domain.thing`, the certificate is
-   validated by your browser and you get the site you expect. This means a gree padlock in your browser's address bar (most likely).
+   validated by your browser and you get the site you expect. This means a green padlock in your browser's address bar (most likely).
 1. (Day 2, 9 am) Double-check that the DNS has propagated. Be sure to check on [whatsmydns.com](https://www.whatsmydns.net/#NS/your-domain.thing)
    for your domain. Basically, expect the green check marks next to every location.
 1. (Day 2, 9:30 am) Upload the site you want live and invalidate the cloudfront cache.
@@ -200,5 +201,93 @@ Here are all the instructions. This supposes that you have to launch at 10am on 
 ## Roll You Own
 
 OK, AWS is... eh. Here's how to roll your own. This is a bit more flexible, but more expensive. I assume you have a server that's online with
-port 443 and 80 exposed to the whole world. These instructions are specifically for an AWS EC2 running their Linux AMI. But you can find distro
+port 443 and 80 exposed to the whole world. These instructions are general Linux things. But you can find distro
 specific instructions without too much pain. Ain't nobody got time for figuring it out on windows or similar trash.
+There are more details elsewhere and this is just to give you an idea of the process.
+
+I assume you can get your server on some user port like 8080, 5000, or 3000. Or you have static files. Whichever, get those up on your server.
+Also, expose 8080 for the time being so that you can access your site.
+Then, you're ready for the following:
+
+### Step 1: The domain, part 1.
+
+Just set up a domain to point at 8080 on your server. If you're just serving static files, do the nginx steps and then don't add SSL right now.
+Once you get your URL to point to your server at the temporary port, this is done.
+
+### Step 2: SSL cert
+
+As script like [this one](https://github.com/Neilpang/acme.sh) should suffice.
+It may ask you to upload a file to your server (in a specific location) or add to your DNS configuration. Just follow those instructions.
+
+### Step 3: Nginx
+
+If you're serving static files, this nginx config will do the trick as `/etc/nginx.conf`
+```
+# this specifies that there is a WSGI server running on port 8000
+user ec2-user;
+
+events{
+    worker_connections 4096;
+}
+
+# Nginx is set up to run on the standard HTTP port and listen for requests
+http{
+
+    server {
+            listen 80;
+            listen [::]:80;
+            server_name hackru.org www.hackru.org; 
+            rewrite ^/(.*)/$ /$1 permanent;
+            return 301 https://hackru.org/$request_uri;
+    }
+
+    server {
+            listen 443;
+            server_name www.hackru.org; 
+            ssl_certificate /etc/ssl/www.hackru.org.crt;
+            ssl_certificate_key /etc/ssl/www.hackru.org.key;
+            rewrite ^/(.*)/$ /$1 permanent;
+            return 301 https://hackru.org$request_uri;
+    }
+
+    server {
+            autoindex on;
+            sendfile on;
+
+            listen 443 ssl;
+            server_name hackru.org;
+            ssl_certificate /etc/ssl/hackru.org.crt;
+            ssl_certificate_key /etc/ssl/hackru.org.key;
+            ssl_protocols TLSv1.2 TLSv1.1 TLSv1;
+            ssl_ciphers         HIGH:!aNULL:!MD5;
+
+            rewrite ^/(.*)/$ /$1 permanent;
+
+
+        location / {
+                include /etc/nginx/mime.types;
+                autoindex on;
+                alias /home/ec2-user/frontend/build/;
+        }
+
+    }
+}
+```
+
+So this redireccts all the traffic to `https://hackru.org`. But you need the SSL set up to provide the files as shown in the config.
+
+If you have a server, change the alias line in the location block in the config to the following:
+```
+                proxy_pass http://localhost:8080;
+```
+
+After installing nginx, you have to start it as a service, something like `sudo service nginx start`.
+You can use `sudo service nginx restart` every time you edit the config.
+
+### Step 4: Update your DNS
+
+Now you can change the alias and the CNAME on your DNS to point at your server's URL without the port, and cease to expose the insecure, user port.
+
+## The Github.io Alternative
+
+Yeah, if you don't care about the domain name, you can just set up GitHub pages. It's secure, proxied and works.
