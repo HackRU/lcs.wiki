@@ -293,3 +293,50 @@ Now you can change the alias and the CNAME on your DNS to point at your server's
 ## The Github.io Alternative
 
 Yeah, if you don't care about the domain name, you can just set up GitHub pages. It's secure, proxied and works.
+
+## The Web: A Rant
+
+So this process is complex and sucks. So let's rant about it. (This is catharsis for the author and really not needed
+unless, after this whole ordeal, you too need some catharsis.)
+
+The internet started with trust. It was trivial. You could hack telephone lines to make one
+essentially useless room called a computer chat useless stuff to another. That was the 70s and
+this ARPANET was great. Professors could reliably not scam each other and stuff was safe
+and people were happy.
+
+Fast-forward the entire life of a gen-x person and you get to today. And a lot has been learned
+about connecting a bunch of computers on hacked phone lines.
+
+Firstly, much like with phones, routing sucks. They used to have humans do it!
+Thank God I don't have to reveal the kind of... reddit I browse as they awkwardly connect my
+useless chips to some other operator and so on until I get to r/Aww or whatever.
+But this means computers do it. And computers are great when stuff works, but stuff doesn't
+as told to us by some Murphy dude and his law. So now, it's not a human trying to connect you
+and who can communicate their condolences that a storm took out the one wire to the one computer
+that has your dreamy r/Aww; it's a computer that quietly shrugs its shoulders and tells yours
+"sucks." Then all yours does is try again. May be it'll get a different route. May be it'll work.
+May be the old message was just a bit slow, and actually made it and is on the way back.
+But instead of an operator, you get computers trying their best and they can't tell you
+all their problems. So you really don't know what's up with the internet. Serves us right for
+hacking our phone lines so that computers could chat.
+
+And even the polite human voices that were mean to chat on phones suck sometimes. So they suck
+more on the internet. Just as somebody can call you and claim to be a loan firm in desperate need
+of your SSN, websites can pretend to be your bank. People can tap into phone lines too.
+So too can the web routers. So you're trying to shout your bank information in a secret code
+over a room of convicts every time you bank online. And it works because math. So we too suck,
+much like our patchwork we pride ourselves in called the internet.
+
+This is why HTTPS is needed and hard to get (or takes 9 hours, which to a 20-year old is forever).
+Because in those 9 hours, every robot operator has to get the memo that "Mr. Your Hackathon at domain"
+has moved house and only receives their calls through the secure "TLS 1" system, with such and such as
+proof of identification. Any part of that message can vanish. Any operator can get that message any number
+of times. If there's a new operator, somebody must tell them, and hopefully, that somebody will have gotten
+the right version.
+
+To top it, people know that this process is dumb. So everybody does their own thing to try to make it make
+sense, because to understand the whole mess would probably entail a PhD or two. But each person must not only
+be a trusted broker of... trust, but be able to tell everybody who they are. And they have their own jargon,
+preferences and policies.
+
+So the web sucks and deploying onto it securely is still a bit of an ogre.
