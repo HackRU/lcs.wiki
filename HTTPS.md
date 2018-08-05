@@ -9,7 +9,7 @@ We then have more explicit instructions with best practices,
 timings, and details. We have three ways:
  - [AWS](#aws-step-by-step)
  - [Roll your own](#roll-your-own)
- - [Github](#the-github.io-alternative)
+ - [Github](#the-githubio-alternative)
 
 ## What
 
@@ -198,7 +198,7 @@ Here are all the instructions. This supposes that you have to launch at 10am on 
 1. (Day 2, 9:30 am) Upload the site you want live and invalidate the cloudfront cache.
 1. (Day 2, 10 am) LAUNCH!!! :tada: now kickback and let the registrations roll in.
 
-## Roll You Own
+## Roll Your Own
 
 OK, AWS is... eh. Here's how to roll your own. This is a bit more flexible, but more expensive. I assume you have a server that's online with
 port 443 and 80 exposed to the whole world. These instructions are general Linux things. But you can find distro
