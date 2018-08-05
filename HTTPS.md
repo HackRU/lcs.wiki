@@ -11,6 +11,8 @@ timings, and details. We have three ways:
  - [Roll your own](#roll-your-own)
  - [Github](#the-githubio-alternative)
 
+**This will be migrated to the frontend wiki as soon as it is convenient to do so.**
+
 ## What
 
 HTTPS is security. The internet, basically, is a telephone line with millions
