@@ -136,7 +136,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | email | `string` (in HTML, `<input type="email">` | The user's email, a UID in the DB. | No | No |
 | role | `object` (more like `HashMap<String, Boolean>` if you speak Java) | The user's role ([details above](#user-privileges)). | Yes | No (see below) |
 | votes | `int` | The "votes" that a hacker should be let in to HackRU. | Yes | No |
-| password | `string` (always hashed!) | No | No (see below) |
+| password | `string` (always hashed!) | The brcypt hash of the password | No | No ([see below](#changing-passwords-and-promotions)) |
 | github | `string` | The user's github handle (optional) | Yes | Yes |
 | major | `string` | The user's major (optional) | Yes | Yes |
 | short_answer | `string` | The user's short answer  - used for user selection in HackRU | Yes | Yes |
@@ -195,7 +195,7 @@ This is the default object:
 
 An example data looks somewhat like this:
 
-```json
+```js
 {
     "is_real": true,
     "formatted_addr": "New York, NY", //the address, validated by Google

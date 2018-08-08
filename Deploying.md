@@ -29,15 +29,15 @@ you more or less run the following:
 ```bash
 git clone https://github.com/HackRU/LCS.git #or your fork of it
 cd LCS #or wherever you clone to
-virtualenv .
+virtualenv venv
 cp config.py.example config.py
 ```
 Make a copy of [config.py.example](https://github.com/HackRU/LCS/blob/master/config.py.example) called config.py.
 
 Dependencies:
-- Python 3.5+ (AWS wants this)
+- Python 3.6 (AWS wants this)
 - pip for the version of python you have
-- [virtualenv](https://virtualenv.pypa.io/en/stable/) also for python 3.5+
+- [virtualenv](https://virtualenv.pypa.io/en/stable/) also for python 3.6
 
 Be sure to set up the DB URL, user, and password, in the first lines of your copy of config.py.
 ```py
