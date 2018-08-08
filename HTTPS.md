@@ -18,7 +18,7 @@ timings, and details. We have three ways:
 HTTPS is security. The internet, basically, is a telephone line with millions
 of wiretaps every foot. This means, every foot, there's a different person who
 could listen to everything you say on the faulty phone of HTTP on TCP, or your
-conventional internet connection. This is OK if you're private, or downloading
+conventional internet connection. This is OK if you're not private, or downloading
 some pictures or browsing Wikipedia. However, this breaks down the minute you need
 privacy. You then need two assurances that HTTP doesn't have:
  - That the site you're at is the site you think it is.
@@ -139,12 +139,12 @@ The AWS way to do this is to use cloudfront. You [go to the place](https://aws.a
  - Make sure you use TLSv1 or higher.
  - Make the alias the S3 bucket web URL (the one you tested above)
 
-You can create the distribution then. It's not hard to tweak, but changes take up to an hour to propagate.
+You can create the distribution then. It's not hard to tweak, but changes take up to half a day to propagate.
 
 Any time you change the site, you might have to invalidate the cache to see the changes quickly. This is if you
 change the S3 bucket. Note that 1000+ file invalidations a month will charge you $0.015 per file (or something).
 
-An nginxexample is provided later, for completeness.
+An nginx example is provided later, for completeness.
 
 ### DNS
 
