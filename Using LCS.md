@@ -40,7 +40,7 @@ This discusses various aspects:
 | /createmagiclink | Lets a user make a magic link | [Here](LCS-API-endpoints#createmagiclink) |
 | /dayof-events | Read events at the hackathon | [Here](LCS-API-endpoints#dayof-events) |
 | /dayof-slack | Read slack messages at the hackathon | [Here](LCS-API-endpoints#dayof-slack) |
-| /send-emails | Lets users (mostly administrators) send emails | [Here](LCS-API-endpoints#send) |
+| /send-emails | Lets users (mostly administrators) send emails | [Here](LCS-API-endpoints#send-emails) |
 | /read | Can read any user information - depending on privilege | [Here](LCS-API-endpoints#read) |
 
 ## General User Flow
@@ -153,7 +153,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | registration_status | `string` (really an enum) | The user's registration status [with it's own FSM](#the-registeration-fsm) | Yes | Sometimes |
 | level_of_study | `string` | The user's level of study (optional) | Yes | Yes |
 | mlh | `boolean` | Whether the user used mlh | Yes | No |
-| day_of | `object` (like a `HashMap<String, Integer>`) | The day-of details of the user | Yes | No |
+| day_of | `object` (like a `HashMap<String, Integer>`) | The day-of details of the user, [more details below](#the-day-of-object) | Yes | No |
 
 This is the default object:
 ```python
@@ -207,6 +207,11 @@ An example data looks somewhat like this:
 }
 ```
 
+### The day-of object
+
+This object is unregulated by LCS to favor some flexibility.
+This may change so that case conventions and integer values are enforced, but
+a full list of events may not be provided to favor some flexibility on the backend.
 
 ### Changing Passwords and Promotions
 
