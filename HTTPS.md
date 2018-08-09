@@ -155,9 +155,24 @@ We use [AWS's route 53](https://aws.amazon.com/route53/). This is because, with 
 Some important records to add to your domain (called a hosted zone in AWS):
  - `A` - this is the map from your domain to the cloudfront URL.
  - `AAAA` - same as `A` but for IP v6. This is all that's needed.
-
 If you bought the domain on another service, you just need to tell it that you're using your own name servers.
 Then copy-paste the entire `NS` record.
+
+#### Notes on GSuite
+
+If you have email services through Google and had google domains, you need the google MX records.
+For Google, the following suffice as a single MX record, newline and all:
+```
+1 aspmx.l.google.com.
+5 alt1.aspmx.l.google.com.
+5 alt2.aspmx.l.google.com.
+10 alt3.aspmx.l.google.com.
+10 alt4.aspmx.l.google.com.
+```
+
+This would allow `email@your-domain.org` to work as expected through gmail.
+Note that drive, and probably some other GSuite goodies do not abruptly die
+when changing name servers.
 
 ## AWS step by step
 
@@ -192,6 +207,7 @@ Here are all the instructions. This supposes that you have to launch at 10am on 
     - `A` - this is the map from your domain to the cloudfront URL.
     - `AAAA` - same as `A` but for IP v6.
     - `CNAME` - the thing you had for DNS validation when getting the certificate before.
+    - If you use your old DNS for emailing, consider `MX` records, [details about GSuite are above.](#notes-on-gsuite)
 1. (Day 1, 9:15 pm) Point the names server to the `NS` record in route 53. DNS propagation can take a while.
    You should keep going to your domain and ensuring that `http://your-domain.thing` redirects to `https://your-domain.thing`, the certificate is
    validated by your browser and you get the site you expect. This means a green padlock in your browser's address bar (most likely).
