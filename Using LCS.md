@@ -40,7 +40,7 @@ This discusses various aspects:
 | /createmagiclink | Lets a user make a magic link | [Here](LCS-API-endpoints#createmagiclink) |
 | /dayof-events | Read events at the hackathon | [Here](LCS-API-endpoints#dayof-events) |
 | /dayof-slack | Read slack messages at the hackathon | [Here](LCS-API-endpoints#dayof-slack) |
-| /send-emails | Lets users (mostly administrators) send emails | [Here](LCS-API-endpoints#send) |
+| /send-emails | Lets users (mostly administrators) send emails | [Here](LCS-API-endpoints#send-emails) |
 | /read | Can read any user information - depending on privilege | [Here](LCS-API-endpoints#read) |
 
 ## General User Flow
@@ -136,7 +136,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | email | `string` (in HTML, `<input type="email">` | The user's email, a UID in the DB. | No | No |
 | role | `object` (more like `HashMap<String, Boolean>` if you speak Java) | The user's role ([details above](#user-privileges)). | Yes | No (see below) |
 | votes | `int` | The "votes" that a hacker should be let in to HackRU. | Yes | No |
-| password | `string` (always hashed!) | No | No (see below) |
+| password | `string` (always hashed!) | The brcypt hash of the password | No | No ([see below](#changing-passwords-and-promotions)) |
 | github | `string` | The user's github handle (optional) | Yes | Yes |
 | major | `string` | The user's major (optional) | Yes | Yes |
 | short_answer | `string` | The user's short answer  - used for user selection in HackRU | Yes | Yes |
@@ -153,7 +153,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | registration_status | `string` (really an enum) | The user's registration status [with it's own FSM](#the-registeration-fsm) | Yes | Sometimes |
 | level_of_study | `string` | The user's level of study (optional) | Yes | Yes |
 | mlh | `boolean` | Whether the user used mlh | Yes | No |
-| day_of | `object` (like a `HashMap<String, Integer>`) | The day-of details of the user | Yes | No |
+| day_of | `object` (like a `HashMap<String, Integer>`) | The day-of details of the user, [more details below](#the-day-of-object) | Yes | No |
 
 This is the default object:
 ```python
@@ -195,7 +195,7 @@ This is the default object:
 
 An example data looks somewhat like this:
 
-```json
+```js
 {
     "is_real": true,
     "formatted_addr": "New York, NY", //the address, validated by Google
@@ -207,6 +207,11 @@ An example data looks somewhat like this:
 }
 ```
 
+### The day-of object
+
+This object is unregulated by LCS to favor some flexibility.
+This may change so that case conventions and integer values are enforced, but
+a full list of events may not be provided to favor some flexibility on the backend.
 
 ### Changing Passwords and Promotions
 

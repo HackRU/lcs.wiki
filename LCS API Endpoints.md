@@ -165,6 +165,34 @@ This changes the registration status of the user `somehacker@your_hackathon.org`
 user (admin - that is director or organizer) is `some_admin_email@your_hackathon.org` and the token
 is valid for the admin. We discuss the details of the permissions [where we discuss the user object](Using-LCS#the-user-object).
 
+
+```
+{
+  updates : {'$set': {'day_of.checkIn': True, 'registration_status': 'checked-in'}},
+  user_email: "somehacker@email_server.thing",
+  auth_email: "some_admin_email@your_hackathon.org",
+  auth: "the auth token"
+}
+```
+Assuming the validity of the auth token and that `auth_email` is an organizer, this is the update
+an app should use when scanning a QR code to admit a hacker into the hackathon.
+`$set` against the `day_of` with fields that do not yet exist are simply added in. This is a convenience
+so that LCS does not need to be updated every time there is a new event that needs to be tracked.
+
+```
+{
+  updates : {'$inc': {'day_of.lunch1': 1}},
+  user_email: "somehacker@email_server.thing",
+  auth_email: "some_admin_email@your_hackathon.org",
+  auth: "the auth token"
+}
+```
+This update would be performed when a user is scanned for lunch on Saturday. Lunch is the only meal that occurs
+twice and tends to be numbered, 1 being the Saturday one and 2 the one on Sunday. `$inc` increments since the food
+team may allow hackers to receive multiple servings. If the field is not there, MongoDB will set it to the value
+given (so, in this case 1, if it's the hacker's first time having lunch on Saturday).
+
+
 **Auth email vs. user email**: In order to prevent users from updating their own status or letting any sort of malicious
 changes to a hacker's data, we distinguish updates between those allowed for admins and those allowed for hackers.
 The "auth email" is the email of the person performing the updates and the "user email" is the email of the user being updated.
