@@ -5,6 +5,9 @@ This is an endpoint-by-endpoint listing of the LCS API with the parameters, deta
 Don't read this unless you have a specific question. Read the [more general docs](Using-LCS) for a higher-level overview.
 The general ideas include something like a [table of contents](Using-LCS#api-overview).
 
+**The error messages below are imprecise** on dev (the dev and prod are slightly mismatched). The status codes are accurate
+and should be the only thing you use to check for an error condition - messages are intended for programmers, not the code.
+
 ## /authorize
 
 **Method**: POST.

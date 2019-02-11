@@ -1,3 +1,5 @@
+In addition to the step-by-step instructions, this document has a couple of notes on cleaning up deployments at the bottom.
+
 # How to deploy?
 
 There are really three major steps: having a DB, hosting the API, and preparing third parties.
@@ -48,7 +50,7 @@ DB_PASS = "el llave secreto"
 
 Setting up the QR code endpoint is a bit more complex.
 It requires image processing binaries with the [python pillow library](http://pillow.readthedocs.io/en/4.2.x/installation.html).
-We'll have more on this.
+[There is a blog post](https://learn-serverless.org/post/deploying-pillow-aws-lambda/), at least, that describes this.
 
 When deploying a file, all you need to do is issue: `./deploy.sh #files here`.
 We'll explain which endpoints need which files in the next section.
@@ -168,3 +170,13 @@ SLACK_KEYS = {
 ```
 
 Re-deploy the dayof-slack endpoint and you should be good to go!
+
+# Some Deployment Tricks
+
+### Oh no, I lost the configs I used to deploy
+
+Go to the lambda you're interested in on AWS - as if you were updating it.
+On the top of the page, click the actions drop-down and select "export function".
+A pop-up pops up - click the orange "Download Deployment Package" button and save the file.
+Though it isn't labelled as such, it is a zip, so unzip it as you please. The config file will be there.
+I do not recommend that you just re-zip the zip file, but you can if you want to - git just may miss some changes.
