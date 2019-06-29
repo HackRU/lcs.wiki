@@ -232,55 +232,6 @@ for details on whether the hacker can update the status or if an admin is needed
 | Hacker email not found | `User email not found` | 400 | `Text/plain` |
 | Success | `Successful Request` | 200 | `Text/plain` |
 
-## /qr
-
-**Method**: POST
-
-**Data**: JSON
-
-**Example JSON**:
-
-These examples work as encoded by python. In Javascript, you may have to provide
-the decimal equivalents to the hexcodes. It should never be a string, however.
-
-```
-{
-  'email': 'someemail@some.place',
-  'background': [0xe8, 0xf6, 0xfc],
-  'color': [0x25, 0x47, 0x9e]
-  'fgOpacity': 0xff,
-  'bgOpacity': 0xff,
-}
-```
-
-or (overriding `bgOpacity`):
-
-```
-{
-  'email': 'someemail@some.place',
-  'background': [0xe8, 0xf6, 0xfc],
-  'color': [0x25, 0x47, 0x9e]
-  'transparentBackground': true,
-}
-```
-
-or, minimally:
-
-```
-{
-  'email': 'someemail@some.place',
-}
-```
-
-**Opacity precedence**: The `transparentBackground` field overrides `bgOpacity`.
-
-**Returns**:
-
-| Situation | Value | HTTP Code | Type |
-| --- | --- | --- | --- |
-| Email not given | `Invalid request format.` | 400 | `Text/plain` |
-| Literally anything else | A QR code, base 64 encoded. The background and foreground default to white and black. | 200 | `Text/plain` |
-
 ## /consume
 
 **Method**: POST
