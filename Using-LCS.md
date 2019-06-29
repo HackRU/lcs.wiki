@@ -35,7 +35,6 @@ This discusses various aspects:
 | /mlhcallback | The mlh hook-in so that users can use MLH to log in | [Here](LCS-API-endpoints#mlhcallback) |
 | /validate | Validate a session token | [Here](LCS-API-endpoints#validate) |
 | /update | Update a user | [Here](LCS-API-endpoints#update) |
-| /qr | Get a QR code | [Here](LCS-API-endpoints#qr) |
 | /consume | Consume a magic link. Lets users update passwords or promote users | [Here](LCS-API-endpoints#consume) |
 | /createmagiclink | Lets a user make a magic link | [Here](LCS-API-endpoints#createmagiclink) |
 | /dayof-events | Read events at the hackathon | [Here](LCS-API-endpoints#dayof-events) |
@@ -119,7 +118,6 @@ So, generally, the below is based on intent when the predicates above are not ap
 | /mlhcallback | No use | Every use - logging in | No use for creation, logging in (there's no way to automatically become an admin) |
 | /validate | No use | Every use - checking a token | Every use - checking a token |
 | /update | No use | Limited use - can update certain own information, [here is a field-by-field guide](#the-user-object) | Every use - arbitrary personal and DB updates |
-| /qr | Every use - to get a QR | Every use - to get a QR | Every use - to get a QR |
 | /consume | No use | Every use - can use it to change passwords or gain promotions  | Every use - password changes or promotions (technically promotions are not applicable in LCS, but may be to third party apps) |
 | /createmagiclink | No use | Limited use - can create links for forgotten passwords only if they have a non-MLH account | Can create any creatable link (no password recovery for MLH users - that's an MLH problem) |
 | /dayof-events | Every use - read events at the hackathon | Every use - read events at the hackathon | Every use - read events at the hackathon |
