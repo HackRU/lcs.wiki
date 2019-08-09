@@ -481,9 +481,10 @@ The old validation rules were clumsy at best. There are three types of queries, 
 ```
 
 **Returns**
-send resume to s3 by doing a `PUT` request to the upload url.
-get resume from s3 by doing a `GET` request to the upload url.
-if we have the resume exists will be true.
+
+1. send resume to s3 by doing a `PUT` request to the upload url.
+1. get resume from s3 by doing a `GET` request to the upload url.
+1. if we have the resume exists will be true.
 ```
 {
   "upload": "url",
