@@ -466,6 +466,32 @@ The old validation rules were clumsy at best. There are three types of queries, 
 1. A user query: users can get themselves (only). (So the [validate endpoint](#validate) is good enough.) Redacts reimbursement information on hackers who aren't confirmed.
 1. A non-director aggregation: anybody (regardless of relation to LCS) can aggregate by the powerset of these fields: `major`, `shirt_size`, `dietary_restrictions`, `school`, `grad_year`, `gender`, `level_of_study`, `ethnicity`. This will create counts of every combination of the field values found in the database. The `just_here` field is a flag on whether to exclude non-checked in users.
 
+# /resume
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+  "email": "users_email@your_hackathon",
+  "token": "some hashy boi",
+}
+```
+
+**Returns**
+send resume to s3 by doing a `PUT` request to the upload url.
+get resume from s3 by doing a `GET` request to the upload url.
+if we have the resume exists will be true.
+```
+{
+  "upload": "url",
+  "download": "url",
+  "exists": true|false,
+}
+```
+
 # /reimburse
 
 **Method**: POST
