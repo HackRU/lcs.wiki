@@ -41,6 +41,7 @@ This discusses various aspects:
 | /dayof-slack | Read slack messages at the hackathon | [Here](LCS-API-endpoints#dayof-slack) |
 | /send-emails | Lets users (mostly administrators) send emails | [Here](LCS-API-endpoints#send-emails) |
 | /read | Can read any user information - depending on privilege | [Here](LCS-API-endpoints#read) |
+| /resume | get resume upload/download link and see if resume is already uploaded | [Here](LCS-API-endpoints#resume) |
 
 ## General User Flow
 
