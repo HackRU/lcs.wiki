@@ -25,10 +25,11 @@ and should be the only thing you use to check for an error condition - messages 
 ```
 
 **Returns**:
-
-- 200, `{"email": "email matched", "new_count": 0 /*amount of times the event was attended*/}`
-- 402, user already attended the event. use `"again": true` to ignore
-- 404, user could not be found
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| success | `{"email": "email matched", "new_count": 0 /*amount of times the event was attended*/}` | 200 | `application/json` |
+| user already attended. use `"again": true` to ignore | `user already checked into event` | 402 | `text/plain` |
+| user or qr not found | `user not found` | 404 | `text/plain` |
 
 # /authorize
 
@@ -462,9 +463,11 @@ There are 4 classes of errors and the messages are rather self-explanatory:
 ```
 
 **Returns**:
-- `{"statusCode":200, "body": {"success": true}}`, successfully linked qr_code to the hacker
-- status code 400/403 user is not logged in, or is not a volunteer, organizer, or director
-- 404(temporarily 500), the user you're trying to link was not found.
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| success | `success` | 200 | `text/plain` |
+| not authorized. or bad role | `permission denied` | 403 (temporarily 400) | `text/plain` |
+| user not found | `user not found` | 404 (temporarily 500)| `text/plain` |
 
 # /read
 
