@@ -29,6 +29,7 @@ This discusses various aspects:
 
 | Endpoint URL | Use | Docs link |
 | --- | --- | --- |
+| /attend-event | check a hacker into an event | [Here](LCS-API-endpoints#attend-event) |
 | /authorize | Log in a current user - gets a session token | [Here](LCS-API-endpoints#authorize) |
 | /create | Create a new user | [Here](LCS-API-endpoints#create) |
 | /validate | Validate a session token | [Here](LCS-API-endpoints#validate) |
@@ -37,6 +38,7 @@ This discusses various aspects:
 | /createmagiclink | Lets a user make a magic link | [Here](LCS-API-endpoints#createmagiclink) |
 | /dayof-events | Read events at the hackathon | [Here](LCS-API-endpoints#dayof-events) |
 | /dayof-slack | Read slack messages at the hackathon | [Here](LCS-API-endpoints#dayof-slack) |
+| /link-qr | link a qr to a hacker's account | [Here](LCS-API-endpoints#link-qr) |
 | /send-emails | Lets users (mostly administrators) send emails | [Here](LCS-API-endpoints#send-emails) |
 | /read | Can read any user information - depending on privilege | [Here](LCS-API-endpoints#read) |
 | /resume | get resume upload/download link and see if resume is already uploaded | [Here](LCS-API-endpoints#resume) |
@@ -112,6 +114,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 
 | Endpoint URL | Public Use | Hacker Use | Organizer Use |
 | --- | --- | --- | --- |
+| /attend-event | No use | No use | checking a hacker into an event|
 | /authorize | No use | Every use - logging in | Every use - logging in |
 | /create | No use | Every use - logging in the first time | No use (there's no way to automatically become an admin) |
 | /validate | No use | Every use - checking a token | Every use - checking a token |
@@ -120,6 +123,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | /createmagiclink | No use | Limited use - can create links for forgotten passwords only if they have a non-MLH account | Can create any creatable link (no password recovery for MLH users - that's an MLH problem) |
 | /dayof-events | Every use - read events at the hackathon | Every use - read events at the hackathon | Every use - read events at the hackathon |
 | /dayof-slack | Every use - read slack messages at the hackathon | Every use - read slack messages at the hackathon | Every use - read slack messages at the hackathon |
+| /link-qr | No use | No Use | Every use - link a qr to someone|
 | /send-emails | No use | Can send 1 email to themselves | Every use - send emails to a mailing list (either an explicit list or an arbitrary query) with a list of links that can be provided per recipient. |
 | /read | Limited use - can aggregate or read non-identifiable information, [here is a field-by-field guide](#the-user-object).  | Limited use - can read any personal information and any non-identifiable information | Every use - can read or aggregate anything |
 
