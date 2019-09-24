@@ -8,7 +8,29 @@ The general ideas include something like a [table of contents](Using-LCS#api-ove
 **The error messages below are imprecise** on dev (the dev and prod are slightly mismatched). The status codes are accurate
 and should be the only thing you use to check for an error condition - messages are intended for programmers, not the code.
 
-## /authorize
+# /attend-event
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+    "auth_email": "email of the person checking people in",
+    "qr": "qr of the person attending the event. (email or id)",
+    "event": "name of the event being attended",
+    "again": "optional. whether or not to allow attending an event twice"
+}
+```
+
+**Returns**:
+
+- 200, `{"email": "email matched", "new_count": 0 /*amount of times the event was attended*/}`
+- 402, user already attended the event. use `"again": true` to ignore
+- 404, user could not be found
+
+# /authorize
 
 **Method**: POST.
 
@@ -422,6 +444,27 @@ There are 4 classes of errors and the messages are rather self-explanatory:
  - An issue with sparkpost: invalid templates, or any sort of malarchy. The error string will be from sparkpost except in deeply pathological cases.
  - An issue with the query: if the user passes in a query, it might have an issue which will be reported.
  - An issue with personalised links.
+
+# /link-qr
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+    "auth_email": "email of the user doing the link",
+    "token": "one hashy boi",
+    "email": "the hacker being linked",
+    "qr_code": "value of a qr. an email or id string"
+}
+```
+
+**Returns**:
+- `{"statusCode":200, "body": {"success": true}}`, successfully linked qr_code to the hacker
+- status code 400/403 user is not logged in, or is not a volunteer, organizer, or director
+- 404(temporarily 500), the user you're trying to link was not found.
 
 # /read
 
