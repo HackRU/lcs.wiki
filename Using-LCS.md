@@ -144,6 +144,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | first_name | `string` | The user's first name (optional) | No | Yes |
 | last_name | `string` | The user's last name (optional) | No | Yes |
 | hackathon_count | `int` | the amount of hackthons a user has attended | yes | yes |
+| qrcode | `string[]` | qrcodes linked to this user | No | No | 
 | dietary_restrictions | `string` | The user's dietary restrictions (optional) | Yes | Yes |
 | travelling_from | `string` | A sub-object that explains the user travel data (optional) | Yes | Yes |
 | special_needs | `string` | The user's special needs (optional) | Yes | Yes |
