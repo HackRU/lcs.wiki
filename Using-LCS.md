@@ -12,7 +12,6 @@ In addition to the above features, there are a few extra things:
  - An emailing system
    - This is not _essential_ but is really handy to support users forgetting their passwords.
      This deployment includes it, so it'll be documented. See [the deployment stuff](Deploying) for more.
- - Log in with MyMLH.
  - QR codes.
  - Announcement endpoints.
 
@@ -32,7 +31,6 @@ This discusses various aspects:
 | --- | --- | --- |
 | /authorize | Log in a current user - gets a session token | [Here](LCS-API-endpoints#authorize) |
 | /create | Create a new user | [Here](LCS-API-endpoints#create) |
-| /mlhcallback | The mlh hook-in so that users can use MLH to log in | [Here](LCS-API-endpoints#mlhcallback) |
 | /validate | Validate a session token | [Here](LCS-API-endpoints#validate) |
 | /update | Update a user | [Here](LCS-API-endpoints#update) |
 | /consume | Consume a magic link. Lets users update passwords or promote users | [Here](LCS-API-endpoints#consume) |
@@ -116,7 +114,6 @@ So, generally, the below is based on intent when the predicates above are not ap
 | --- | --- | --- | --- |
 | /authorize | No use | Every use - logging in | Every use - logging in |
 | /create | No use | Every use - logging in the first time | No use (there's no way to automatically become an admin) |
-| /mlhcallback | No use | Every use - logging in | No use for creation, logging in (there's no way to automatically become an admin) |
 | /validate | No use | Every use - checking a token | Every use - checking a token |
 | /update | No use | Limited use - can update certain own information, [here is a field-by-field guide](#the-user-object) | Every use - arbitrary personal and DB updates |
 | /consume | No use | Every use - can use it to change passwords or gain promotions  | Every use - password changes or promotions (technically promotions are not applicable in LCS, but may be to third party apps) |
@@ -142,6 +139,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | shirt_size | `string` | The user's shirt size (optional) | Yes | Yes |
 | first_name | `string` | The user's first name (optional) | No | Yes |
 | last_name | `string` | The user's last name (optional) | No | Yes |
+| hackathon_count | `int` | the amount of hackthons a user has attended | yes | yes |
 | dietary_restrictions | `string` | The user's dietary restrictions (optional) | Yes | Yes |
 | travelling_from | `string` | A sub-object that explains the user travel data (optional) | Yes | Yes |
 | special_needs | `string` | The user's special needs (optional) | Yes | Yes |
