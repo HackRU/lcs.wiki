@@ -466,8 +466,8 @@ There are 4 classes of errors and the messages are rather self-explanatory:
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | success | `success` | 200 | `text/plain` |
-| not authorized. or bad role | `permission denied` | 403 (temporarily 400) | `text/plain` |
-| user not found | `user not found` | 404 (temporarily 500)| `text/plain` |
+| not authorized. or bad role | `permission denied` | 403 | `text/plain` |
+| user not found | `user not found` | 404 | `text/plain` |
 
 # /read
 
