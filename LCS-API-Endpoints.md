@@ -140,8 +140,8 @@ See [the consume endpoint](#consume) which is wholly subsumed by this.
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | Invalid data submission | `Data not submitted` | 400 | `Text/plain` |
-| User email not found | `Email not found` | 400 | `Text/plain` |
-| User token expired | `Authentication token is invalid` | 400 | `Text/plain` |
+| User email not found | `Email not found` | 403 | `Text/plain` |
+| User token expired | `Invalid token` | 403 | `Text/plain` |
 | Success | The data submitted | 200 | `Application/JSON` |
 
 ## /update
