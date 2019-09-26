@@ -121,36 +121,6 @@ Maximal:
 The magic link can be optimally provided to consume a link on creation. This is convenient for some magiclinks.
 See [the consume endpoint](#consume) which is wholly subsumed by this.
 
-## /mlhcallback
-
-**Method**: GET.
-
-**Data**: URL query parameters
-
-**Example Uses**: _You do not call this endpoint - unless you're MLH_ and MLH calls it correctly
-because MLH works. You call it by calling MLH.
-
-In general you need:
-```html
-<a href="https://my.mlh.io/oauth/authorize?client_id=<your client ID here>&redirect_uri=https://<your AWS API URL>/mlhcallback&response_type=code&scope=email+education+birthday"></a>
-```
-See [the deployment instructions](Deploying#mlh) for how to get the client id.
-The `redirect_uri`'s very end has some freedom:
- - `/mlhcallback?redir=<URL>` makes it so that we redirect to you at the URL you pass in.
-
-Ah, the illusion of choice... but that URL can be as complex as you need.
-
-**Returns**:
-
-If you're not redirected to, either the code itself or MLH did not behave themselves.
-This means you have to fix your deploy.
-
-If you get redirected to, one of two things are in the query parameters:
- - `authdata={"auth": { "token": "some token", "valid_until": "ISO date for 3 days from now", "email": "the email passed in"}}` if everything worked.
- - `error=Could not log you in. Be sure you signed up with MLH, not us.` if something went wrong.
-   Note that this is the only possible error: if MLH gave us back some sort of trash it's since the user didn't
-   use MLH in the first place: they used LCS.
-
 ## /validate
 
 **Method**: POST
