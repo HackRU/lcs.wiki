@@ -25,6 +25,7 @@ and should be the only thing you use to check for an error condition - messages 
 ```
 
 **Returns**:
+
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | success | `{"email": "email matched", "new_count": 0 /*amount of times the event was attended*/}` | 200 | `application/json` |
@@ -463,6 +464,7 @@ There are 4 classes of errors and the messages are rather self-explanatory:
 ```
 
 **Returns**:
+
 | Situation | Value | HTTP Code | Type |
 | --- | --- | --- | --- |
 | success | `success` | 200 | `text/plain` |
