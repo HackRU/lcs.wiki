@@ -18,6 +18,7 @@ and should be the only thing you use to check for an error condition - messages 
 ```
 {
     "auth_email": "email of the person checking people in",
+    "token": "token belonging to auth_email",
     "qr": "qr of the person attending the event. (email or id)",
     "event": "name of the event being attended",
     "again": "optional. whether or not to allow attending an event twice"
