@@ -9,6 +9,7 @@
 
 **For Implementors**
 
+ - [Getting Started / New Deploy Guide](Getting-started---New-Deploy-guide)
  - [Deploying](Deploying)
  - [Deploying and HTTPS Frontend](HTTPS)
  - [Coding Style](Coding-Style)
