@@ -47,7 +47,9 @@ Then you need to worry about a lot of features and third party APIs our API uses
 
 You'll also be able to make policy decisions. We'll let you know about those.
 
-We have [deployment instructions](Deploying) and a quick overview of the codebase.
+we have a [Getting Started / Deploy guide](Getting-started---New-Deploy-guide).
+
+see the [old deployment instructions](Deploying) for more/potentiality inaccurate information and a quick overview of the codebase.
 
 ## The Future
 
