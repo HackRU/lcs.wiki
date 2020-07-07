@@ -104,7 +104,8 @@ Maximal:
     "grad_year": "Their grad year",
     "gender": "Their gender",
     "registration_status": "Their registration status",
-    "level_of_study": "Their level of study"
+    "level_of_study": "Their level of study",
+    "slack_id": "Their unique slack id"
 }
 ```
 
@@ -539,5 +540,39 @@ Mongo query errors, and errors in the JSON sent in.
 write operation result and the amount spent are
 returned in JSON. For example:
 ```
-{'statusCode': 200, 'mongo_result': 60, 'total': 3000}
+{"statusCode": 200, "mongo_result": 60, "total": 3000}
+```
+
+# /slack-dm
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+  "email": "director@place.com",
+  "token": "hashy boi",
+  "other_email": "hacker@hackathon.com"
+}
+```
+
+**Returns**
+
+| Situation | Value | HTTP Code | Type |
+| --- | --- | --- | --- |
+| Email not found in LCS | `User Not Found` | 403 | `Text/plain` |
+| Auth token is invalid | `Token invalid` | 403 | `Text/plain` |
+| Other email not found in LCS | `Other user not found within LCS` | 403 | `Text/plain` |
+| Slack API token missing | `Slack API token not configured` | 503 | `Text/plain` |
+| Slack id of one or both users not in LCS | `Slack ID not present within LCS for the given user(s)` | 403 | `Text/plain` |
+| Slack API request error | `Encountered a Slack API error` | 503 | `Text/plain` |
+| Slack API error (related to users) | `There was an error with the user id's provided: {error_str}`<br/> The `error_str` is directly from the [Slack API endpoint](https://api.slack.com/methods/conversations.open) | 403 | `Text/plain` |
+| Slack API error (general) | `Encountered a slack API error: {error_str}`<br/> The `error_str` is directly from the [Slack API endpoint](https://api.slack.com/methods/conversations.open) | 503 | `Text/plain` |
+| Success | `Slack dm link object (below)` | 200 | `Application/JSON` |
+
+A slack dm link object:
+```
+{"statusCode": 200, "slack_dm_link": "url"}
 ```

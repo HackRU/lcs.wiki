@@ -42,6 +42,7 @@ This discusses various aspects:
 | /send-emails | Lets users (mostly administrators) send emails | [Here](LCS-API-endpoints#send-emails) |
 | /read | Can read any user information - depending on privilege | [Here](LCS-API-endpoints#read) |
 | /resume | get resume upload/download link and see if resume is already uploaded | [Here](LCS-API-endpoints#resume) |
+| /slack-dm | create a slack dm link between self and another LCS user | [Here](LCS-API-endpoints#slack-dm) |
 
 ## General User Flow
 
@@ -126,6 +127,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | /link-qr | No use | No Use | Every use - link a qr to someone|
 | /send-emails | No use | Can send 1 email to themselves | Every use - send emails to a mailing list (either an explicit list or an arbitrary query) with a list of links that can be provided per recipient. |
 | /read | Limited use - can aggregate or read non-identifiable information, [here is a field-by-field guide](#the-user-object).  | Limited use - can read any personal information and any non-identifiable information | Every use - can read or aggregate anything |
+| /slack-dm | No use | Every use - can create a slack dm link between self and any other LCS user | Every use - can create a slack dm link between self and any other LCS user |
 
 ## The User Object
 
@@ -156,6 +158,7 @@ So, generally, the below is based on intent when the predicates above are not ap
 | level_of_study | `string` | The user's level of study (optional) | Yes | Yes |
 | mlh | `boolean` | Whether the user used mlh | Yes | No |
 | day_of | `object` (like a `HashMap<String, Integer>`) | The day-of details of the user, [more details below](#the-day-of-object) | Yes | No |
+| slack_id | `string` | The user's unique slack_id | No | Yes
 
 This is the default object:
 ```python
