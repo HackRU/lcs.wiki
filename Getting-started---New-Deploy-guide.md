@@ -6,7 +6,7 @@ Functions (and their dependancies) live in aws lambda. We use a service called a
 
 This may seem a little complicated but we get the benefit of functions independent function scalability and are only charged per function execution instead of for every hour we have a traditional server running. 
 
-The serverless framework is a tool that allows us to write a simple yaml file and configure all of these routes and unctions in aws lambda. This is done to automate the deployment process, instead of having to deploy each function manually. 
+The serverless framework is a tool that allows us to write a simple yaml file and configure all of these routes and functions in aws lambda. This is done to automate the deployment process, instead of having to deploy each function manually. 
 
 In general, since this is a larger repository, it is not recommended to set everything up by hand.
 
