@@ -9,7 +9,7 @@ As of right now, the files are named fairly clearly but they are not directly or
 > * Links is sent to user via email and user creates new account through magic link
 > * Goes to Authorize.py to create_user to authorize_then_consume
 > * Essentially, a new account with said permissions is created whenever there is an account promotion
-* Scenario 2
+* Scenario 2: Account exists
 > Call consume.py normally
 
 ## Understanding Registration
