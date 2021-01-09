@@ -3,6 +3,18 @@ Assuming you now that you have the general idea down from the getting started gu
 # General layout for functions
 As of right now, the files are named fairly clearly but they are not directly organized in the repository. We currently have an issue open on github to move the files to different folders for further organization. This will likely happen soon.
 
+## Understanding Account Promotion/Creation Flow with Magic Links
+* Director generates magic links to promote accounts (maglink.py)
+* Scenario 1: Account/Email not in database
+> * Links is sent to user via email and user creates new account through magic link
+> * Goes to Authorize.py to create_user to authorize_then_consume
+> * Essentially, a new account with said permissions is created whenever there is an account promotion
+* Scenario 2
+> Call consume.py normally
+
+## Understanding Registration
+https://github.com/HackRU/lcs/wiki/Using-LCS#the-registration-fsm
+
 # Descriptions on each file
 ## **authorize.py**
 
