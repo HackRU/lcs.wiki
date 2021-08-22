@@ -576,3 +576,30 @@ A slack dm link object:
 ```
 {"statusCode": 200, "slack_dm_link": "url"}
 ```
+
+# /waiver
+
+**Method**: POST
+
+**Data**: JSON
+
+**Example JSON**:
+```
+{
+  "email": "users_email@your_hackathon",
+  "token": "some hashy boi",
+}
+```
+
+**Returns**
+
+1. send waiver to s3 by doing a `PUT` request to the upload url **`Content-Type` header must be set to `application/pdf`**.
+1. get waiver from s3 by doing a `GET` request to the upload url.
+1. if we have the waiver exists will be true.
+```
+{
+  "upload": "url",
+  "download": "url",
+  "exists": true|false,
+}
+```
