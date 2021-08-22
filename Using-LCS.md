@@ -43,6 +43,7 @@ This discusses various aspects:
 | /read | Can read any user information - depending on privilege | [Here](LCS-API-endpoints#read) |
 | /resume | get resume upload/download link and see if resume is already uploaded | [Here](LCS-API-endpoints#resume) |
 | /slack-dm | create a slack dm link between self and another LCS user | [Here](LCS-API-endpoints#slack-dm) |
+| /waiver | get waiver upload/download link and see if waiver is already uploaded | [Here](LCS-API-endpoints#waiver) |
 
 ## General User Flow
 
